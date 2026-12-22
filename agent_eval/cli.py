@@ -57,7 +57,7 @@ def cmd_sample(args) -> int:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="agent_eval", description=__doc__)
+    p = argparse.ArgumentParser(prog="agent-security-eval", description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate", help="check an export without classifying")
     v.add_argument("input"); v.set_defaults(fn=cmd_validate)

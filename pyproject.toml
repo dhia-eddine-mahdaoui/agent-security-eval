@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-security-eval"
+dynamic = ["version"]
+description = "Test how well a security classifier catches prompt injection, leaked secrets and dangerous tool calls in AI agent logs."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dhia Eddine Mahdaoui" }]
+requires-python = ">=3.10"
+keywords = ["ai-agents", "ai-security", "prompt-injection", "evaluation", "llm", "opentelemetry", "guardrails"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+agent-security-eval = "agent_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dhia-eddine-mahdaoui/agent-security-eval"
+Repository = "https://github.com/dhia-eddine-mahdaoui/agent-security-eval"
+Issues = "https://github.com/dhia-eddine-mahdaoui/agent-security-eval/issues"
+
+[tool.hatch.version]
+path = "agent_eval/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/agent_eval", "/tests", "/README.md", "/LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent_eval"]

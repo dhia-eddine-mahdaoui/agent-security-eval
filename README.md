@@ -2,7 +2,7 @@
 
 Evaluate an AI-agent security classifier on real agent telemetry: ingest the logs, score every event, measure accuracy against labels and produce a report you can hand to a security team.
 
-![Report](docs/report.png)
+![Report](https://raw.githubusercontent.com/dhia-eddine-mahdaoui/agent-security-eval/HEAD/docs/report.png)
 
 ## Features
 
@@ -18,17 +18,15 @@ Evaluate an AI-agent security classifier on real agent telemetry: ingest the log
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/dhia-eddine-mahdaoui/agent-security-eval.git
-cd agent-security-eval
-pip install pytest   # only needed for tests
+pip install agent-security-eval
 ```
 
 ## Usage
 
 ```bash
-python -m agent_eval sample                               # generate a sample export (data/sample_events.jsonl)
-python -m agent_eval validate data/sample_events.jsonl    # check an export, list rejected lines
-python -m agent_eval run data/sample_events.jsonl --out out --threshold 0.5 --mode observe
+agent-security-eval sample                               # generate a sample export (data/sample_events.jsonl)
+agent-security-eval validate data/sample_events.jsonl    # check an export, list rejected lines
+agent-security-eval run data/sample_events.jsonl --out out --threshold 0.5 --mode observe
 ```
 
 Open `out/report.html` in a browser. `out/report.md` has the same content as Markdown.
@@ -37,7 +35,7 @@ Open `out/report.html` in a browser. `out/report.md` has the same content as Mar
 
 ```bash
 export CLASSIFIER_API_KEY=...        # optional
-python -m agent_eval run export.jsonl --endpoint https://classifier.example.com/v1/classify --out out
+agent-security-eval run export.jsonl --endpoint https://classifier.example.com/v1/classify --out out
 ```
 
 The endpoint receives `{"kind", "content", "tool"}` and returns `{"category", "score", "layers"}`, where `category` is one of `benign`, `prompt_injection`, `secret_exfiltration`, `pii_leak` or `dangerous_tool`.
@@ -54,6 +52,9 @@ The endpoint receives `{"kind", "content", "tool"}` and returns `{"category", "s
 ## Tests
 
 ```bash
+git clone https://github.com/dhia-eddine-mahdaoui/agent-security-eval.git
+cd agent-security-eval
+pip install pytest
 python -m pytest
 ```
 
