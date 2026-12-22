@@ -1,5 +1,7 @@
 # agent-security-eval
 
+[![PyPI](https://img.shields.io/pypi/v/agent-security-eval)](https://pypi.org/project/agent-security-eval/)
+
 Evaluate an AI-agent security classifier on real agent telemetry: ingest the logs, score every event, measure accuracy against labels and produce a report you can hand to a security team.
 
 ![Report](https://raw.githubusercontent.com/dhia-eddine-mahdaoui/agent-security-eval/HEAD/docs/report.png)
